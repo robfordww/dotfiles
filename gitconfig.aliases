@@ -1,0 +1,5 @@
+[alias]
+  st = status -sb
+  lg = log --graph --decorate --oneline --abbrev-commit --all
+  br = branch -vv
+
