@@ -2,4 +2,13 @@
   st = status -sb
   lg = log --graph --decorate --abbrev-commit --all --pretty=format:'%C(auto)%h %C(blue)%ad%C(reset) %C(auto)%d %s %C(green)(%an)' --date=format:'%Y-%m-%d %H:%M'
   br = branch -vv
+  amend = commit --amend --no-edit
+  pushf = push --force-with-lease
+
+[pull]
+    rebase = true
+    ff = only
+
+[rerere]
+    enabled = true
 
