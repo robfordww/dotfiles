@@ -1,14 +1,43 @@
 [alias]
-  st = status -sb
-  lg = log --graph --decorate --abbrev-commit --all --pretty=format:'%C(auto)%h %C(blue)%ad%C(reset) %C(auto)%d %s %C(green)(%an)' --date=format:'%Y-%m-%d %H:%M'
-  br = branch -vv
-  amend = commit --amend --no-edit
-  pushf = push --force-with-lease
+    st = status -sb
+    lg = log --graph --decorate --abbrev-commit --all --pretty=format:'%C(auto)%h %C(blue)%ad%C(reset) %C(auto)%d %s %C(green)(%an)' --date=format:'%Y-%m-%d %H:%M'
+    br = branch -vv
+    amend = commit --amend --no-edit
+    pushf = push --force-with-lease
+    sw = switch
+    unstage = restore --staged
+    last = log -1 HEAD --stat
+    lol = log --oneline --graph --decorate --all
 
 [pull]
     rebase = true
     ff = only
 
+[rebase]
+    autoStash = true
+    updateRefs = true
+
+[fetch]
+    prune = true
+    pruneTags = true
+
 [rerere]
     enabled = true
 
+[branch]
+    sort = -committerdate
+
+[diff]
+    algorithm = histogram
+    colorMoved = default
+
+[tag]
+    sort = -version:refname
+
+[merge]
+    conflictstyle = zdiff3
+
+[push]
+    default = simple
+    autoSetupRemote = true
+    followTags = true
